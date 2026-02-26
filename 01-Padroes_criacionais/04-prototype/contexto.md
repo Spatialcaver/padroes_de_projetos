@@ -1,0 +1,2 @@
+# Exemplo: O "Modelo de Relatório" da Ativos
+## Imagine que na sua rotina como desenvolvedor, você precise gerar vários relatórios mensais. Em vez de configurar o cabeçalho, o rodapé e as tags básicas toda vez, você cria um Protótipo e apenas o "carimba" para cada departamento.

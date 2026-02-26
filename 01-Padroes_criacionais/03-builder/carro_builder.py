@@ -1,3 +1,13 @@
+'''
+O padrão builder é utilizado para construir objetos complexos passo a passo.
+Ele permite que o mesmo processo de construção produza diferentes representações.
+'''
+
+
+'''
+Classe base responsavel pela  da planta do objeto a ser construido, onde é instanciado um objeto com atributos vazios a serem preenchidos
+de acordo com a necessidade de cada modelo de objeto a ser criado.
+'''
 class Carro:
     def __init__(self):
         self.pecas = []
@@ -9,21 +19,40 @@ class Carro:
         return f'Carro com pecas: {', '.join(self.pecas)}'   
 
 
+'''
+Classe responsavel pela construção dos carros, onde é instanciado um objeto com atributos vazios a serem preenchidos
+de acordo com a necessidade de cada modelo de objeto a ser criado.
+'''
 class BuilderCarro:
     def __init__(self):
         self.carro = Carro()
 
+
+    '''
+    Aqui se iniciam os metodos responsaveis pela construção parcial do objeto, e serão setados como Atributos no objeto carro.
+    '''
     def montar_carroceria(self):
         self.carro.adicionar_peca('Carroceria de Aço')
         return self
 
+
+    '''
+    São criados os "componentes" onde podem ou não ser adicionados ao objeto carro de acordo com a necessidade de cada modelo de objeto a ser criado.
+    '''
     def montar_motor(self):
         self.carro.adicionar_peca('Motor 1.0')
         return self
 
+
+    '''
+    Exemplo de parte ou peça que pode ou não ser adicionada ao objeto carro de acordo com a necessidade de cada modelo de objeto
+    a ser criado, pois motor turbo não é padrão em todos os carros.
+    '''
     def montar_motor_turbo(self):
         self.carro.adicionar_peca('Motor 2.0 Turbo')
         return self
+
+
 
     def montar_pneus(self, qtd_pneus):
         self.carro.adicionar_peca(f'{qtd_pneus} Pneus')
@@ -42,6 +71,13 @@ class BuilderCarro:
         self.carro.adicionar_peca(f'{quantidade_portas} Portas')
         return self
 
+
+    '''
+    Aqui se inicia a validação dos atributos do objeto carro, onde é verificado se todos os atributos necessarios foram preenchidos
+    de acordo com a necessidade de cada modelo de objeto a ser criado, da mesma forma que existem atributos que podem ou não ser adicionados
+    ao objeto carro, existem atributos que são obrigatorios para a construção do objeto carro, para que o objeto carro seja construido de forma valida,
+    neste caso são todas as partes vitais de um carro, como portas, pneus, motor, carroceria e teto.
+    '''
     def build(self):
         tem_pneus = any('pneus' in peca.lower() for peca in self.carro.pecas)
         tem_motor = any('motor' in peca.lower() for peca in self.carro.pecas)
@@ -62,10 +98,23 @@ class BuilderCarro:
         return self.carro
 
 
+'''
+Declaração dos tipos de carros a serem construidos, onde é chamado o a classe
+construtora instanciando seu modulo de criação com os atributos
+esperados.
+'''
+
+'''
+Instanciando o builder e chamando os metodos de construção do objeto carro popular (padrão).
+'''
 construtor = BuilderCarro()
 carro_popular = (construtor.montar_carroceria().montar_motor().montar_pneus(4).montar_teto().montar_portas(4).build())
 print(carro_popular)
 
+
+'''
+Instanciando o builder e chamando os metodos de construção do objeto carro esportivo (turbo).
+'''
 construtor2 = BuilderCarro()
 carro_esportivo = (construtor2.montar_carroceria().montar_motor_turbo().montar_pneus(4).montar_teto_solar().montar_portas(2).build())
 print(carro_esportivo, ['Sport'] )
